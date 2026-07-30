@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Weather</title>
+
+  <!-- Google Fonts for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-sunny">
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="app-container">
+
+    <!-- APP HEADER -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">
+          <span class="title-emoji">🌤️</span> Sky Weather
+        </h1>
+        <p class="app-subtitle">Real-time weather forecasts and climate insights worldwide</p>
+      </div>
+    </header>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+      <!-- Search Form / Input Group -->
+      <div class="search-box">
+        <input 
+          type="text" 
+          id="cityInput" 
+          placeholder="Enter city name (e.g. Dhaka, London)..." 
+          autocomplete="off"
+          aria-label="City search input"
+        />
+        <button id="searchBtn" type="button" aria-label="Search city weather">
+          <span class="btn-icon">🔍</span>
+          <span class="btn-text">Search</span>
+        </button>
+      </div>
+
+      <!-- Quick City Buttons for Instant Search -->
+      <div class="quick-cities">
+        <span class="quick-title">Popular:</span>
+        <button class="quick-btn" data-city="Dhaka">Dhaka</button>
+        <button class="quick-btn" data-city="Sylhet">Sylhet</button>
+        <button class="quick-btn" data-city="London">London</button>
+        <button class="quick-btn" data-city="Tokyo">Tokyo</button>
+        <button class="quick-btn" data-city="New York">New York</button>
+      </div>
+    </section>
+
+    <!-- ERROR & NOTIFICATION MESSAGE BOX -->
+    <div id="messageBox" class="message-box hidden" role="alert">
+      <span id="messageText"></span>
+      <button id="closeMsgBtn" class="close-msg-btn" aria-label="Close notification">&times;</button>
+    </div>
+
+    <!-- LOADING SPINNER CONTAINER -->
+    <div id="loadingSpinner" class="loading-container hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Loading weather data...</p>
+    </div>
+
+    <!-- WEATHER INFORMATION CARD -->
+    <main id="weatherCard" class="weather-card">
+      
+      <!-- Card Top: City, Country, Date and Time -->
+      <div class="card-header">
+        <div class="location-details">
+          <h2 id="cityName" class="city-name">Dhaka</h2>
+          <span id="countryCode" class="country-badge">BD</span>
+        </div>
+        <p id="dateTime" class="date-time">Thursday, 30 July 2026 | 02:45 PM</p>
+      </div>
+
+      <!-- Main Weather Summary: Temperature & Condition -->
+      <div class="weather-main">
+        <div class="temp-section">
+          <div class="weather-icon-box">
+            <span id="weatherEmoji" class="weather-emoji">☀️</span>
+          </div>
+          <div class="temp-display">
+            <span id="temperature" class="temp-value">32</span>
+            <span id="tempUnitDisplay" class="temp-unit">°C</span>
+          </div>
+        </div>
+
+        <div class="condition-section">
+          <h3 id="weatherCondition" class="weather-condition">Clear Sky</h3>
+          <p id="tempMinMax" class="temp-minmax">High: 35°C | Low: 26°C</p>
+        </div>
+      </div>
+
+      <!-- Temperature Unit Converter Toggle -->
+      <div class="unit-toggle-bar">
+        <span class="unit-label">Temperature Unit:</span>
+        <button id="toggleUnitBtn" class="unit-toggle-btn" type="button">
+          Switch to °F
+        </button>
+      </div>
+
+      <!-- WEATHER METRICS DETAILS GRID -->
+      <div class="details-grid">
+
+        <!-- 1. Feels Like Temperature -->
+        <div class="detail-card">
+          <div class="detail-icon">🌡️</div>
+          <div class="detail-content">
+            <span class="detail-label">Feels Like</span>
+            <span id="feelsLike" class="detail-value">35°C</span>
+          </div>
+        </div>
+
+        <!-- 2. Humidity -->
+        <div class="detail-card">
+          <div class="detail-icon">💧</div>
+          <div class="detail-content">
+            <span class="detail-label">Humidity</span>
+            <span id="humidity" class="detail-value">72%</span>
+          </div>
+        </div>
+
+        <!-- 3. Wind Speed -->
+        <div class="detail-card">
+          <div class="detail-icon">💨</div>
+          <div class="detail-content">
+            <span class="detail-label">Wind Speed</span>
+            <span id="windSpeed" class="detail-value">14 km/h</span>
+          </div>
+        </div>
+
+        <!-- 4. UV Index -->
+        <div class="detail-card">
+          <div class="detail-icon">☀️</div>
+          <div class="detail-content">
+            <span class="detail-label">UV Index</span>
+            <span id="uvIndex" class="detail-value">6.5 (Moderate)</span>
+          </div>
+        </div>
+
+        <!-- 5. Visibility -->
+        <div class="detail-card">
+          <div class="detail-icon">👁️</div>
+          <div class="detail-content">
+            <span class="detail-label">Visibility</span>
+            <span id="visibility" class="detail-value">10 km</span>
+          </div>
+        </div>
+
+        <!-- 6. Air Pressure -->
+        <div class="detail-card">
+          <div class="detail-icon">⏲️</div>
+          <div class="detail-content">
+            <span class="detail-label">Air Pressure</span>
+            <span id="pressure" class="detail-value">1012 hPa</span>
+          </div>
+        </div>
+
+        <!-- 7. Cloud Percentage -->
+        <div class="detail-card">
+          <div class="detail-icon">☁️</div>
+          <div class="detail-content">
+            <span class="detail-label">Cloud Cover</span>
+            <span id="clouds" class="detail-value">20%</span>
+          </div>
+        </div>
+
+        <!-- 8. Sunrise Time -->
+        <div class="detail-card">
+          <div class="detail-icon">🌅</div>
+          <div class="detail-content">
+            <span class="detail-label">Sunrise</span>
+            <span id="sunrise" class="detail-value">05:28 AM</span>
+          </div>
+        </div>
+
+        <!-- 9. Sunset Time -->
+        <div class="detail-card">
+          <div class="detail-icon">🌇</div>
+          <div class="detail-content">
+            <span class="detail-label">Sunset</span>
+            <span id="sunset" class="detail-value">06:38 PM</span>
+          </div>
+        </div>
+
+      </div> <!-- End Details Grid -->
+
+      <!-- CARD FOOTER: Last Updated Time & Refresh Button -->
+      <footer class="card-footer">
+        <p id="lastUpdated" class="last-updated">Last Updated: Just now</p>
+        <button id="refreshBtn" class="refresh-btn" type="button" title="Refresh Weather">
+          <span class="refresh-icon">🔄</span> Refresh
+        </button>
+      </footer>
+
+    </main> <!-- End Weather Card -->
+
+  </div> <!-- End App Container -->
+
+  <!-- JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
